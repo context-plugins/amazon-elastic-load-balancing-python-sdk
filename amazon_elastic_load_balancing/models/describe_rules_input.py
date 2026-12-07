@@ -1,0 +1,27 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+
+
+class DescribeRulesInput(SdkBaseModel):
+    listener_arn: Optional[str] = Field(default=UNSET, alias="ListenerArn")
+    """The Amazon Resource Name (ARN) of the listener."""
+
+    rule_arns: Optional[list[str]] = Field(default=UNSET, alias="RuleArns")
+    """The Amazon Resource Names (ARN) of the rules."""
+
+    marker: Optional[str] = Field(default=UNSET, alias="Marker")
+    """The marker for the next set of results. (You received this marker from a previous call.)"""
+
+    page_size: Optional[int] = Field(default=UNSET, alias="PageSize")
+    """The maximum number of results to return with this call."""
+
+
+class DescribeRulesInputDict(TypedDict):
+    listener_arn: NotRequired[str]
+    rule_arns: NotRequired[list[str]]
+    marker: NotRequired[str]
+    page_size: NotRequired[int]
